@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The distinctness condition applies to every branch, including the first positive iteration.",
+      "clause": "initial-pair",
+      "conclusion": "The full conjunction of three equalities applies to each such pair with the same initial points.",
+      "definitions": "EuclideanSpace ℝ (Fin 2) has two real coordinates and the Euclidean metric.",
+      "dependencies": "The initial points determine the distance parameter of the recursive vertex set.",
+      "hypotheses": "Distinct starting points give a positive radius and a two-element initial vertex set.",
+      "nonvacuity": "The Euclidean plane contains distinct starting points, for instance (0,0) and (1,0).",
+      "quantifiers": "The two starting points are universally quantified outside all three iteration branches.",
+      "scope_and_credit": "OEIS A374338 lines 10–11 describe the initial pair in Shannon’s circle construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base at n = 0 gives the starting set. The first step uses its two distinct centers.",
+      "clause": "fixed-radius-update",
+      "conclusion": "The recursive union retains all previous points and adds the intersections simultaneously.",
+      "definitions": "The base case is the two-point set. The successor takes a union with points on both spheres.",
+      "dependencies": "Mathlib Metric.sphere expresses equality of distance to the center and the fixed radius.",
+      "hypotheses": "The two centers belong to the preceding set and are distinct. Both radii equal dist a b.",
+      "nonvacuity": "Two centers separated by their common positive radius give two intersections in the first step.",
+      "quantifiers": "For each pair and each natural n, the next set uses every qualifying point and center pair.",
+      "scope_and_credit": "The rule follows A374338 lines 10–11, with the retained count confirmed by lines 7 and 19–21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the first branch yields 4. At n = 2 the third branch yields 8.",
+      "clause": "unique-vertex-count",
+      "conclusion": "The count describes all retained vertices. The displayed base values are instances of the target equations.",
+      "definitions": "Set.ncard counts elements of the retained set, identifying repeated intersections at one point.",
+      "dependencies": "The finite seed and the bound on pairwise circle intersections make ncard the finite cardinality at each step.",
+      "hypotheses": "Positive-radius circles centered at distinct points meet in at most two points, so the stages are finite.",
+      "nonvacuity": "Every stage contains both starts, since the recursion takes a union with the previous stage.",
+      "quantifiers": "The natural-number vertex count is defined for every iteration and for the chosen starting pair.",
+      "scope_and_credit": "A374338 line 7 gives totals 4 and 8. Its line 11 wording about eight new points conflicts with the data and formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair n = 1 and k = 0 is included and yields the first recorded value 4.",
+      "clause": "residue-one",
+      "conclusion": "The count is exactly (3*n^2 + 5*n + 4)/3, with the correction equal to four.",
+      "definitions": "The left side is the retained-set cardinality and the numerator uses natural arithmetic.",
+      "dependencies": "At n congruent to 1 modulo 3 the numerator has remainder 0, so Nat.div is the exact quotient.",
+      "hypotheses": "For natural k the bound k ≥ 0 is automatic, and n must equal 3*k + 1.",
+      "nonvacuity": "Each positive index congruent to 1 modulo 3 has the form 3*k + 1 for a natural k.",
+      "quantifiers": "Both n and k range over the naturals for each fixed arbitrary distinct starting pair.",
+      "scope_and_credit": "A374338 %F line 19 gives this clause of Shannon’s conjecture. TrureTuring later proves the conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least eligible case n = 3 and k = 1 yields 14. The premise excludes n = 0.",
+      "clause": "residue-zero",
+      "conclusion": "The count is exactly (3*n^2 + 5*n)/3, with the constant correction zero.",
+      "definitions": "The left side is the retained-set cardinality and the numerator uses natural arithmetic.",
+      "dependencies": "When n is a multiple of 3 the numerator is divisible by 3, so Nat.div is the exact quotient.",
+      "hypotheses": "The bound 1 ≤ k is a premise before the equality n = 3*k, making n positive.",
+      "nonvacuity": "Every positive multiple of 3 has a natural witness k ≥ 1 by taking its quotient by 3.",
+      "quantifiers": "Both n and k range over the naturals for each fixed arbitrary distinct starting pair.",
+      "scope_and_credit": "A374338 %F line 20 gives this clause of Shannon’s conjecture. TrureTuring later proves the conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least eligible case n = 2 and k = 1 yields the second recorded value 8.",
+      "clause": "residue-two",
+      "conclusion": "The count is exactly (3*n^2 + 5*n + 2)/3, with the correction equal to two.",
+      "definitions": "The left side is the retained-set cardinality and the numerator uses natural arithmetic.",
+      "dependencies": "At n congruent to 2 modulo 3 the numerator has remainder 0, so Nat.div is the exact quotient.",
+      "hypotheses": "The bound 1 ≤ k ensures 3*k ≥ 3, so natural subtraction by 1 agrees with integer subtraction.",
+      "nonvacuity": "Each positive index congruent to 2 modulo 3 is 3*k − 1 with k = (n + 1)/3 ≥ 1.",
+      "quantifiers": "Both n and k range over the naturals for each fixed arbitrary distinct starting pair.",
+      "scope_and_credit": "A374338 %F line 21 gives this clause of Shannon’s conjecture. TrureTuring later proves the conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa090621526cdcded9e6b81e32505fb5b7310d74c1b109fb27ea76f3fe0823b0",
+  "repository": "lean4human/L4H-20261210-190935-682C-ShannonA374338FixedRadiusCircleVertices",
+  "reviewer_operation": "site-review-4o8ybRtBLrxqlmMfOU-xiKJxkovwBo3gYxeoDFfu5WI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A374338 revision 21 prints the fixed-radius construction in %N and %C, its offset in %O, and the whole conjecture in the single %F block at lines 18–21. The frozen definitions retain vertices, use distinct preceding centers and count each vertex once. The three matching clauses cover all positive indices. The eight retained vertices at iteration two agree with %S and the third conjectural formula. The separate %F Euler relation is written as a relation to two other sequences. A400701 explicitly poses a distinct difference conjecture.",
+  "source_digest": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc",
+  "target_id": "proposition"
+}

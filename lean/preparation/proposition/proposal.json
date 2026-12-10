@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every pair of distinct starting points $a,b$ in the Euclidean plane",
+      "id": "initial-pair",
+      "lean_fragment": "∀ (a b : EuclideanSpace ℝ (Fin 2)), a ≠ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $V_0=\\{a,b\\}$ and keep the radius $r=\\operatorname{dist}(a,b)$ fixed. To form $V_{n+1}$, keep all of $V_n$ and simultaneously adjoin every common point of two circles of radius $r$ whose centers are distinct points in $V_n$.",
+      "id": "fixed-radius-update",
+      "lean_fragment": "  | 0 => {a, b}\n  | n + 1 =>\n      shannonA374338Vertices a b n ∪\n        {p | ∃ u ∈ shannonA374338Vertices a b n, ∃ v ∈ shannonA374338Vertices a b n,\n          u ≠ v ∧ p ∈ Metric.sphere u (dist a b) ∧ p ∈ Metric.sphere v (dist a b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each vertex once, so $v_{a,b}(n)=|V_n|$. The first two positive iteration counts are $4$ and $8$.",
+      "id": "unique-vertex-count",
+      "lean_fragment": "noncomputable def shannonA374338VertexCount (a b : EuclideanSpace ℝ (Fin 2))\n    (n : ℕ) : ℕ :=\n  (shannonA374338Vertices a b n).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(3n^2+5n+4)/3 & \\text{if } n=3k+1,\\ k\\ge 0,\\\\",
+      "id": "residue-one",
+      "lean_fragment": "    (∀ (n k : ℕ), n = 3 * k + 1 →\n      shannonA374338VertexCount a b n = (3 * n ^ 2 + 5 * n + 4) / 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(3n^2+5n)/3 & \\text{if } n=3k,\\ k\\ge 1,\\\\",
+      "id": "residue-zero",
+      "lean_fragment": "    (∀ (n k : ℕ), 1 ≤ k → n = 3 * k →\n      shannonA374338VertexCount a b n = (3 * n ^ 2 + 5 * n) / 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(3n^2+5n+2)/3 & \\text{if } n=3k-1,\\ k\\ge 1.",
+      "id": "residue-two",
+      "lean_fragment": "    (∀ (n k : ℕ), 1 ≤ k → n = 3 * k - 1 →\n      shannonA374338VertexCount a b n = (3 * n ^ 2 + 5 * n + 2) / 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ede2f20706043d951282b7da28ee898d45d51109",
+  "reading": {
+    "en": {
+      "contribution": "The three equalities determine the exact quadratic count and its period-three correction for each positive index and every distinct starting pair.",
+      "credit": "OEIS A374338 credits Scott R. Shannon in its entry author field. Its conjecture block is unsigned and undated. The pinned TrureTuring result supplies the subsequent Lean proof.",
+      "motivation": "Shannon’s circle construction asks for the number of distinct retained vertices at each positive iteration.",
+      "statement": "Prove that for every pair of distinct starting points $a,b$ in the Euclidean plane, the total number $v_{a,b}(n)$ of retained vertices after $n$ iterations satisfies the following formulas for natural numbers $n\\ge 1$ and $k$.\n\n$$\nv_{a,b}(n)=\n\\begin{cases}\n(3n^2+5n+4)/3 & \\text{if } n=3k+1,\\ k\\ge 0,\\\\\n(3n^2+5n)/3 & \\text{if } n=3k,\\ k\\ge 1,\\\\\n(3n^2+5n+2)/3 & \\text{if } n=3k-1,\\ k\\ge 1.\n\\end{cases}\n$$",
+      "title": "Shannon’s OEIS A374338 conjecture on fixed-radius circle vertex counts"
+    },
+    "zh": {
+      "contribution": "三条等式覆盖全部正下标，给出任意不同初始点的精确二次计数及三周期修正项。",
+      "credit": "OEIS A374338 条目署名 Scott R. Shannon，猜想段无独立署名或日期。固定版本的 TrureTuring 声明给出了后续 Lean 证明。",
+      "motivation": "Shannon 的定半径圆构造要求数出每个正迭代后保留的互异顶点总数。",
+      "statement": "证明对于欧氏平面中任意两个不同的初始点 $a,b$，第 $n$ 轮后保留的互异顶点总数 $v_{a,b}(n)$ 满足下列公式，其中 $n\\ge 1$，$n,k$ 均为自然数。\n\n$$\nv_{a,b}(n)=\n\\begin{cases}\n(3n^2+5n+4)/3 & n=3k+1,\\quad k\\ge 0,\\\\\n(3n^2+5n)/3 & n=3k,\\quad k\\ge 1,\\\\\n(3n^2+5n+2)/3 & n=3k-1,\\quad k\\ge 1.\n\\end{cases}\n$$",
+      "title": "Shannon 的 OEIS A374338 定半径圆顶点计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190935-682C-ShannonA374338FixedRadiusCircleVertices",
+  "review_scope": {
+    "boundary_cases": "The recursion starts at V_0. The conjecture first applies at n = 1, with values 4, 8 and 14 for the first three positive indices. The k bounds exclude n = 0.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts the three piecewise count equalities in the positive direction. Each numerator, denominator, and branch condition agrees with the original.",
+      "correspondence": "The frozen proposition quantifies over the same starting pairs and iteration indices. Its three universally quantified conjuncts implement the three display rows.",
+      "definitions": "The two-point seed, constant initial-distance radius, simultaneous union and distinct retained count agree with the circle construction and its observed totals.",
+      "hypotheses": "The Euclidean starting pair is arbitrary and distinct. The branch premises restrict the natural indices to precisely the three positive residue classes.",
+      "reviewer": "site-review-4o8ybRtBLrxqlmMfOU-xiKJxkovwBo3gYxeoDFfu5WI",
+      "scope": "This target covers the three A374338 vertex formulas. A400701’s five-site difference has a separate OEIS conjecture and its own Lean4Human number.",
+      "source_statement": "OEIS A374338 internal revision 21 labels the complete three-branch conjecture at lines 18–21. Blueprint Definition 1.3 quotes the same conjecture in revision 15."
+    },
+    "dependencies": "The frozen definitions use Mathlib’s EuclideanSpace, Metric.sphere and Set.ncard with natural division. The Lean solution invokes the fixed TrureTuring theorem after unfolding the matching definitions.",
+    "domains": "The initial points belong to the real Euclidean plane, the vertices form a finite set at every stage, and iterations and counts are natural numbers.",
+    "nonvacuity": "Distinct starting points exist and have a positive separation. The first eligible indices in the three clauses are respectively 1, 3 and 2, and every positive index occurs.",
+    "preparer": "site-publication-ede2f20706043d951282b7da28ee898d45d51109",
+    "reviewer": "site-review-4o8ybRtBLrxqlmMfOU-xiKJxkovwBo3gYxeoDFfu5WI",
+    "source_sha256": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc",
+    "target_digest": "d7acef5e0b4b8041ee9a466101faa70d37fe013ef8572d65e336dfe089a0a43d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "OEIS A374338, archived internal revision 21 (10 November 2026), the “Conjectured” block of %F (lines 18–21). The three clauses cover every positive iteration. The %A field (line 26) credits Scott R. Shannon on 5 July 2024. The conjecture block has no separate signature or date. The fixed TrureTuring dossier identifies it in revision 15.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon is credited with OEIS A374338 and its construction. The archived entry labels the three formulas as conjectured and separately states an Euler relation. At the pinned revision, TrureTuring contributors prove all three formulas by identifying the Euclidean construction with retained growth on the triangular lattice and counting the resulting hexagons.",
+    "revision": "ede2f20706043d951282b7da28ee898d45d51109",
+    "sha256": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc"
+  },
+  "source_digest": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc",
+  "sources": {
+    "README.md": {
+      "sha256": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Retain all vertices and add common points of circles with distinct old centers. -/\ndef shannonA374338Vertices (a b : EuclideanSpace ℝ (Fin 2)) :\n    ℕ → Set (EuclideanSpace ℝ (Fin 2))\n  | 0 => {a, b}\n  | n + 1 =>\n      shannonA374338Vertices a b n ∪\n        {p | ∃ u ∈ shannonA374338Vertices a b n, ∃ v ∈ shannonA374338Vertices a b n,\n          u ≠ v ∧ p ∈ Metric.sphere u (dist a b) ∧ p ∈ Metric.sphere v (dist a b)}\n\n/-- The number of distinct retained vertices at the indicated iteration. -/\nnoncomputable def shannonA374338VertexCount (a b : EuclideanSpace ℝ (Fin 2))\n    (n : ℕ) : ℕ :=\n  (shannonA374338Vertices a b n).ncard\n\n/-- The three conjectured formulas from OEIS A374338, covering all positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : EuclideanSpace ℝ (Fin 2)), a ≠ b →\n    (∀ (n k : ℕ), n = 3 * k + 1 →\n      shannonA374338VertexCount a b n = (3 * n ^ 2 + 5 * n + 4) / 3) ∧\n    (∀ (n k : ℕ), 1 ≤ k → n = 3 * k →\n      shannonA374338VertexCount a b n = (3 * n ^ 2 + 5 * n) / 3) ∧\n    (∀ (n k : ℕ), 1 ≤ k → n = 3 * k - 1 →\n      shannonA374338VertexCount a b n = (3 * n ^ 2 + 5 * n + 2) / 3)\n",
+    "state": "preparing",
+    "target_digest": "d7acef5e0b4b8041ee9a466101faa70d37fe013ef8572d65e336dfe089a0a43d"
+  },
+  "target_id": "proposition"
+}
