@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190935-682C-ShannonA374338FixedRadiusCircleVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every pair of distinct starting points $a,b$ in the Euclidean plane, the total number $v_{a,b}(n)$ of retained vertices after $n$ iterations satisfies the following formulas for natural numbers $n\\ge 1$ and $k$.\n\n$$\nv_{a,b}(n)=\n\\begin{cases}\n(3n^2+5n+4)/3 & \\text{if } n=3k+1,\\ k\\ge 0,\\\\\n(3n^2+5n)/3 & \\text{if } n=3k,\\ k\\ge 1,\\\\\n(3n^2+5n+2)/3 & \\text{if } n=3k-1,\\ k\\ge 1.\n\\end{cases}\n$$",
+          "title": "Shannon’s OEIS A374338 conjecture on fixed-radius circle vertex counts",
+          "value": "The three formulas give an exact count at every positive iteration and quantify the period-three correction to quadratic growth."
+        },
+        "zh": {
+          "statement": "证明对于欧氏平面中任意两个不同的初始点 $a,b$，第 $n$ 轮后保留的互异顶点总数 $v_{a,b}(n)$ 满足下列公式，其中 $n\\ge 1$，$n,k$ 均为自然数。\n\n$$\nv_{a,b}(n)=\n\\begin{cases}\n(3n^2+5n+4)/3 & n=3k+1,\\quad k\\ge 0,\\\\\n(3n^2+5n)/3 & n=3k,\\quad k\\ge 1,\\\\\n(3n^2+5n+2)/3 & n=3k-1,\\quad k\\ge 1.\n\\end{cases}\n$$",
+          "title": "Shannon 的 OEIS A374338 定半径圆顶点计数猜想",
+          "value": "这三条公式给出每个正迭代次数的精确顶点数，并确定二次增长的三周期修正项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "OEIS A374338, archived internal revision 21 (10 November 2026), the “Conjectured” block of %F (lines 18–21). The three clauses cover every positive iteration. The %A field (line 26) credits Scott R. Shannon on 5 July 2024. The conjecture block has no separate signature or date. The fixed TrureTuring dossier identifies it in revision 15.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon is credited with OEIS A374338 and its construction. The archived entry labels the three formulas as conjectured and separately states an Euler relation. At the pinned revision, TrureTuring contributors prove all three formulas by identifying the Euclidean construction with retained growth on the triangular lattice and counting the resulting hexagons.",
+        "revision": "ede2f20706043d951282b7da28ee898d45d51109",
+        "sha256": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc"
+      },
+      "state": "preparing",
+      "target_digest": "d7acef5e0b4b8041ee9a466101faa70d37fe013ef8572d65e336dfe089a0a43d"
+    }
+  }
 }
