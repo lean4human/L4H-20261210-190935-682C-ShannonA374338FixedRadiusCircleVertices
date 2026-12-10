@@ -24,6 +24,30 @@
           "value": "这三条公式给出每个正迭代次数的精确顶点数，并确定二次增长的三周期修正项。"
         }
       },
+      "review": {
+        "boundary_cases": "The recursion starts at V_0. The conjecture first applies at n = 1, with values 4, 8 and 14 for the first three positive indices. The k bounds exclude n = 0.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts the three piecewise count equalities in the positive direction. Each numerator, denominator, and branch condition agrees with the original.",
+          "correspondence": "The frozen proposition quantifies over the same starting pairs and iteration indices. Its three universally quantified conjuncts implement the three display rows.",
+          "definitions": "The two-point seed, constant initial-distance radius, simultaneous union and distinct retained count agree with the circle construction and its observed totals.",
+          "hypotheses": "The Euclidean starting pair is arbitrary and distinct. The branch premises restrict the natural indices to precisely the three positive residue classes.",
+          "reviewer": "site-review-4o8ybRtBLrxqlmMfOU-xiKJxkovwBo3gYxeoDFfu5WI",
+          "scope": "This target covers the three A374338 vertex formulas. A400701’s five-site difference has a separate OEIS conjecture and its own Lean4Human number.",
+          "source_statement": "OEIS A374338 internal revision 21 labels the complete three-branch conjecture at lines 18–21. Blueprint Definition 1.3 quotes the same conjecture in revision 15."
+        },
+        "dependencies": "The frozen definitions use Mathlib’s EuclideanSpace, Metric.sphere and Set.ncard with natural division. The Lean solution invokes the fixed TrureTuring theorem after unfolding the matching definitions.",
+        "domains": "The initial points belong to the real Euclidean plane, the vertices form a finite set at every stage, and iterations and counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "4ad25935b62f07cbae3adfb3d7191ae8f7e529e189ac5ba22782ceb84c04fc6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa090621526cdcded9e6b81e32505fb5b7310d74c1b109fb27ea76f3fe0823b0"
+        },
+        "nonvacuity": "Distinct starting points exist and have a positive separation. The first eligible indices in the three clauses are respectively 1, 3 and 2, and every positive index occurs.",
+        "preparer": "site-publication-ede2f20706043d951282b7da28ee898d45d51109",
+        "reviewer": "site-review-4o8ybRtBLrxqlmMfOU-xiKJxkovwBo3gYxeoDFfu5WI",
+        "source_sha256": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc",
+        "target_digest": "d7acef5e0b4b8041ee9a466101faa70d37fe013ef8572d65e336dfe089a0a43d"
+      },
       "source": {
         "authors": [
           "Scott R. Shannon"
@@ -34,7 +58,7 @@
         "revision": "ede2f20706043d951282b7da28ee898d45d51109",
         "sha256": "95e553c5e4d186c2b4e2e58e8d5e58c7be84f77da9817ba273457aad66927fbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7acef5e0b4b8041ee9a466101faa70d37fe013ef8572d65e336dfe089a0a43d"
     }
   }
